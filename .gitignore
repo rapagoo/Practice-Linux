@@ -1,0 +1,5 @@
+*.o
+file_server
+file_client
+hello_server_select
+hello_client_select
