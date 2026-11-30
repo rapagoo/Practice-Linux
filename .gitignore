@@ -20,3 +20,7 @@ msqrcv
 pipe
 sharedmemory
 sigloop
+iot_server
+iot_client
+hello_server
+hello_client

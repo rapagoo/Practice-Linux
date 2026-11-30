@@ -22,6 +22,17 @@ TCP 소켓 실습(01~02)은 수업 예제(hello server/client)를 바탕으로 �
 | [04_gdb](04_gdb) | 일부러 잘못 만든 프로그램을 breakpoint·변수 확인·코어 덤프로 디버깅 | `break`, `print`, `bt`, `ulimit -c` |
 | [05_process_ipc](05_process_ipc) | `fork` + `exec` + `wait`, 실행 인자와 환경 변수. pipe, 메시지 큐, 공유 메모리로 프로세스 간 데이터 전달, 시그널 핸들러 | `fork()`, `execl()`, `pipe()`, `msgget`/`msgsnd`/`msgrcv`, `shmget`/`shmat`, `signal()` |
 
+### reference: 강사 제공 코드
+
+공부하면서 비교해 보려고 넣은 수업 배포 코드입니다. 작성자 표기는 원본 그대로 두었습니다.
+
+| 폴더 | 내용 |
+|---|---|
+| [reference/prof_tcpip](reference/prof_tcpip) | 01~02의 출발점이 된 수업 예제 원본 (hello server/client, fgets 버전) |
+| [reference/iot_socket](reference/iot_socket) | 수업 전체에서 쓴 IoT 메시지 서버와 클라이언트. `pthread`로 클라이언트마다 스레드를 두고, `idpasswd.txt`로 로그인한 장치끼리 `[받는ID]메시지`를 전달 |
+
+`iot_socket`은 [Practice-IoT](https://github.com/rapagoo/Practice-IoT)의 Arduino·STM32와 [Practice-Qt](https://github.com/rapagoo/Practice-Qt) 클라이언트가 접속한 서버입니다.
+
 ## 빌드와 실행
 
 ```bash
@@ -39,6 +50,10 @@ cd 02_select_chat && make
 cd 03_build_tools/lib_dynamic && make
 LD_LIBRARY_PATH=. ./hi
 
+# reference. IoT 서버 (포트 5000, idpasswd.txt와 같은 폴더에서 실행)
+cd reference/iot_socket && make
+./iot_server 5000
+
 # 04~05. 한 파일짜리 예제
 gcc -g -o bugprg 04_gdb/bugprg.c && gdb ./bugprg
 gcc -o pipe 05_process_ipc/ipc/pipe.c && ./pipe
@@ -51,4 +66,4 @@ gcc -o pipe 05_process_ipc/ipc/pipe.c && ./pipe
 - 정적 라이브러리는 실행 파일 안에 코드가 들어가 `.a`를 지워도 돌아가지만, 공유 라이브러리는 실행할 때 찾기 때문에 `LD_LIBRARY_PATH`나 soname 링크가 없으면 바로 실패한다는 것을 둘을 나란히 빌드해 보며 확인했습니다.
 - 파이프·메시지 큐·공유 메모리를 같은 "부모가 자식에게 문자열 전달" 예제로 비교해 보니, 공유 메모리는 가장 빠르지만 `wait()` 같은 동기화를 직접 챙겨야 한다는 차이가 보였습니다.
 
-> 교재 예제 원본과 강사 배포 코드(IoT 소켓 서버 등)는 포함하지 않았습니다.
+> 교재(TCP/IP 소켓 프로그래밍) 예제 원본은 포함하지 않았습니다. 강사 배포 코드는 `reference/`에 따로 두었습니다.
